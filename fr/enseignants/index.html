@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pseudo.NET pour les enseignants</title>
+<meta name="description" content="Ce que Pseudo.NET fait et ne fait pas pour un enseignant : exécuter le pseudocode des élèves tel qu'écrit, ce qu'il faut installer, ce qui reste sur votre ordinateur et ce que nous avons testé.">
+<link rel="stylesheet" href="../../style.css">
+<link rel="alternate" hreflang="en" href="https://pseudonet-lang.github.io/educators/">
+<link rel="alternate" hreflang="fr" href="https://pseudonet-lang.github.io/fr/enseignants/">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="../">Pseudo.NET</a>
+  <nav><a href="../">Accueil</a><a href="../../gallery/">Exemples</a><a href="../../educators/">English</a></nav>
+</div></header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>Pseudo.NET pour les enseignants</h1>
+    <p class="lead">Les élèves écrivent leur pseudocode avec leurs mots, et il s'exécute. Cette page dit franchement ce que cela apporte, ce que coûte l'installation et où l'outil est limité.</p>
+  </section>
+
+  <h2>Ce que c'est</h2>
+  <p>Un élève écrit un algorithme en pseudocode libre : français, anglais, espagnol et d'autres langues, accolades ou indentation seule, flèches ou signes égal, comme il l'écrit naturellement. Un modèle de langage local le lit et le compilateur le transforme en un programme C# qui s'exécute. Aucune syntaxe à retenir, aucune erreur de point-virgule oublié. Le C# généré peut ensuite être montré comme un vrai programme à lire.</p>
+  <p>C'est un projet libre et gratuit (licence MIT), porté par une seule personne. Ce n'est pas un produit avec assistance, ni un outil officiel d'un examen.</p>
+
+  <h2>Ce qu'il faut</h2>
+  <ul>
+    <li><strong>Windows</strong>, avec Visual Studio 2026 (l'édition Community gratuite suffit) ou simplement le SDK .NET 8 ou plus en ligne de commande.</li>
+    <li><strong>Pour vos propres programmes :</strong> <a href="https://ollama.com">Ollama</a> et un modèle de langage d'environ <strong>5&nbsp;Go</strong> (<code>ollama pull qwen2.5-coder:7b</code>), sur la machine qui compile. L'extension ne contient pas le modèle.</li>
+    <li>Un ordinateur récent aide. La première compilation d'un programme nouveau prend de quelques secondes à quelques minutes ; un programme inchangé est instantané ensuite.</li>
+  </ul>
+  <p><strong>Essayer d'abord sans Ollama.</strong> Les six exemples fournis contiennent leurs réponses ; il suffit du SDK .NET :</p>
+<pre>dotnet new install PseudoNet.Templates
+dotnet new pseudo-bubble-sort -n Essai
+cd Essai
+dotnet run</pre>
+  <p>Cela montre l'idée en quelques minutes. Taper votre propre pseudocode est ce qui demande le modèle de 5&nbsp;Go.</p>
+
+  <h2>Confidentialité</h2>
+  <p>Par défaut, le modèle tourne sur votre ordinateur et rien n'est envoyé nulle part : pas de compte, pas de clé d'API. C'est la configuration que nous recommandons avec des élèves.</p>
+  <p>Il existe une alternative <em>facultative</em> pour essayer le langage sans installer Ollama : relier votre propre compte à l'API Claude ou à une API compatible OpenAI. <strong>Le pseudocode est alors envoyé à ce service</strong>, soumis à ses conditions, et chaque appel est facturé par le fournisseur. Le compilateur avertit à chaque envoi. Décidez si c'est acceptable pour vos élèves avant de l'utiliser. Les réglages sont dans le <a href="https://github.com/pseudonet-lang/pseudonet/blob/main/README.fr.md">README</a>. Cette option est dans le code source et sera disponible à la prochaine version. Nous n'avons pas mesuré la qualité de ces modèles distants.</p>
+
+  <h2>Ce que nous avons testé, et les résultats</h2>
+  <p>Mieux vaut connaître les limites avant d'essayer. Tous les tests utilisent le modèle local par défaut et le vrai compilateur ; chaque programme, sortie attendue et C# généré se trouve dans le <a href="https://github.com/pseudonet-lang/pseudonet/tree/main/docs/examples">dépôt</a>. Chacun a été exécuté une fois, sur un petit nombre de programmes.</p>
+
+  <h3>Un programme faux doit rester faux</h3>
+  <p>Pour un exercice de débogage, le compilateur doit transcrire la logique de l'élève, erreurs comprises, pour que l'élève la voie échouer. Nous avons écrit six programmes volontairement faux (boucle décalée d'un cran, mauvaise comparaison, test inversé, <code>return</code> dans une boucle, priorité des opérateurs, total jamais remis à zéro). L'erreur a été conservée dans cinq d'entre eux. Dans le sixième, le commentaire de l'élève énonçant le but (« afficher 6, 12, 18 ») a poussé le modèle à réparer le code en silence ; le même programme sans le commentaire est resté faux.</p>
+  <p><strong>Pour un exercice de débogage, n'écrivez donc pas le résultat attendu dans un commentaire</strong>, et si la sortie surprend, regardez le C# généré. Un modèle plus gros (<code>qwen2.5-coder:14b</code>, 9&nbsp;Go, plus lent) a conservé toutes les erreurs dans notre test.</p>
+
+  <h3>Pseudocode de fiche de référence d'examen</h3>
+  <p>Nous avons écrit dix petits programmes dans le style de la fiche de référence de l'AP Computer Science Principles (de mémoire, pas recopiée de la fiche officielle) : affectation par flèche, <code>DISPLAY</code>, <code>REPEAT n TIMES</code>, <code>REPEAT UNTIL</code>, <code>IF/ELSE</code>, <code>NOT</code>, <code>MOD</code>, listes. Avec la version du code source (la prochaine version), <strong>cinq des dix donnent la bonne sortie</strong>.</p>
+  <ul>
+    <li><strong>Fonctionne :</strong> l'affectation par flèche, <code>REPEAT n TIMES</code>, <code>IF/ELSE</code> avec <code>NOT</code> et <code>≠</code>, la divisibilité avec <code>MOD</code>, et <code>REPEAT UNTIL</code> dans le code source (voir plus bas).</li>
+    <li><strong>Ne fonctionne pas encore :</strong> les listes écrites en extension comme <code>[4, 8, 15]</code>, <code>LENGTH(liste)</code> et les formes <code>APPEND</code>/<code>INSERT</code>. Les listes AP commencent à 1, alors que Pseudo.NET compte à partir de 0 ; ce choix n'est pas tranché.</li>
+    <li><strong>Fragile :</strong> les boucles écrites avec l'indentation seule, en français ou en espagnol, placent parfois la ligne suivante dans la boucle.</li>
+    <li><strong><code>REPEAT UNTIL</code> :</strong> dans la version actuelle (0.4.4), la condition peut être inversée. C'est corrigé dans le code source et sera livré à la prochaine version ; d'ici là, vérifiez ces boucles.</li>
+  </ul>
+
+  <h3>Un motif courant, sous plusieurs formulations</h3>
+  <p>« Additionner les nombres inférieurs à 100 divisibles par 3 ou par 5 » est écrit de six façons (anglais, espagnol et français, deux chacun). Les six donnent le même résultat qu'une référence en Python (2318) avec la version publiée.</p>
+
+  <h2>À qui il s'adresse probablement</h2>
+  <p>Aux enseignants et formateurs qui veulent <em>exécuter</em> du pseudocode (le leur, ou dans le style d'un examen) et montrer ce qu'il fait, et aux élèves qui pensent déjà par étapes et veulent les voir s'exécuter. Ce n'est probablement pas le bon outil pour enseigner un premier langage de programmation : Python ou Scratch sont plus simples à installer et mieux soutenus.</p>
+
+  <h2>Dites-moi ce qui se passe</h2>
+  <p>Si vous l'essayez, même dix minutes, j'aimerais savoir ce qui a marché, ce qui a cassé, et quels programmes écrit votre classe : <a href="https://github.com/pseudonet-lang/pseudonet/discussions">ouvrez une discussion</a> (en français ou en anglais). Un échec signalé est aussi utile qu'une réussite.</p>
+  <a class="btn" href="https://marketplace.visualstudio.com/items?itemName=pseudonet-lang.pseudonet">Obtenir sur le Marketplace</a>
+  <a class="btn alt" href="../../gallery/">Voir les exemples</a>
+</main>
+
+<footer><div class="wrap">MIT © 2026 Malek AIT OUARET · <a href="https://github.com/pseudonet-lang/pseudonet">GitHub</a> · <a href="https://github.com/pseudonet-lang/pseudonet/discussions">Avis et questions</a> · <a href="../../educators/">English</a><br>Statistiques de visite anonymes, sans cookie (<a href="https://www.goatcounter.com/">GoatCounter</a>).</div></footer>
+<script data-goatcounter="https://pseudonet-lang.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

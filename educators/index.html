@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pseudo.NET for teachers</title>
+<meta name="description" content="What Pseudo.NET does and does not do for a teacher: run students' pseudocode as written, what you need to install, what stays on your computer, and what we tested.">
+<link rel="stylesheet" href="../style.css">
+<link rel="alternate" hreflang="fr" href="https://pseudonet-lang.github.io/fr/enseignants/">
+<link rel="alternate" hreflang="en" href="https://pseudonet-lang.github.io/educators/">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="../">Pseudo.NET</a>
+  <nav><a href="../">Home</a><a href="../gallery/">Samples</a><a href="../fr/enseignants/">Français</a></nav>
+</div></header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>Pseudo.NET for teachers</h1>
+    <p class="lead">Students write pseudocode in their own words, and it runs. This page says plainly what that gives you, what it costs to set up, and where it falls short.</p>
+  </section>
+
+  <h2>What it is</h2>
+  <p>A student writes an algorithm as free-form pseudocode: English, French, Spanish and other languages, braces or indentation only, arrows or equals signs, whatever they naturally write. A local language model reads it and the compiler turns it into a C# program that runs. There is no syntax to memorise and no error about a missing semicolon. The generated C# can be shown afterwards as a real program to read.</p>
+  <p>It is a free, open-source project (MIT licence) by one person. It is not a product with support, and it is not an official tool of any exam board.</p>
+
+  <h2>What you need</h2>
+  <ul>
+    <li><strong>Windows</strong>, with Visual Studio 2026 (the free Community edition is fine) or just the .NET 8+ SDK from the command line.</li>
+    <li><strong>For your own programs:</strong> <a href="https://ollama.com">Ollama</a> and a language model of about <strong>5&nbsp;GB</strong> (<code>ollama pull qwen2.5-coder:7b</code>), on the machine that compiles. The extension does not include the model.</li>
+    <li>A recent computer helps. The first compilation of a new program takes seconds to minutes; an unchanged program is instant afterwards.</li>
+  </ul>
+  <p><strong>Try it first without Ollama.</strong> The six ready-made samples ship with their answers, so this works with only the .NET SDK installed:</p>
+<pre>dotnet new install PseudoNet.Templates
+dotnet new pseudo-bubble-sort -n Try
+cd Try
+dotnet run</pre>
+  <p>That shows the idea in a couple of minutes. Typing your own pseudocode is what needs the 5&nbsp;GB model.</p>
+
+  <h2>Privacy</h2>
+  <p>By default the model runs on your computer and nothing is sent anywhere: no account, no API key. This is the setup we recommend with students.</p>
+  <p>There is an <em>optional</em> alternative for trying the language without installing Ollama: connect your own account with the Claude API or an OpenAI-compatible API. <strong>The pseudocode is then sent to that service</strong> and is subject to its terms, and each call is billed by the provider. The compiler warns each time it sends something. Decide whether that is acceptable for your students before using it. See the <a href="https://github.com/pseudonet-lang/pseudonet#optional-a-remote-model-instead-of-ollama">README</a> for the settings. This option is in the source code and will be available in the next release. We have not measured how well those remote models do.</p>
+
+  <h2>What we tested, and the results</h2>
+  <p>We would rather you know the limits before you try it. All tests use the default local model and the real compiler, and every program, expected output and generated C# is in the <a href="https://github.com/pseudonet-lang/pseudonet/tree/main/docs/examples">repository</a>. Each one was run once, on a small number of programs.</p>
+
+  <h3>A wrong program should stay wrong</h3>
+  <p>For a debugging exercise, the compiler must transcribe the student's logic, mistakes included, so the student sees it fail. We wrote six deliberately wrong programs (an off-by-one loop, a wrong comparison, an inverted test, a <code>return</code> inside a loop, operator precedence, a total that is never reset). The mistake was kept in five of them. In the sixth, the student's comment stating the goal ("print 6, 12, 18") made the model quietly repair the code; the same program without the comment was kept wrong.</p>
+  <p><strong>So, for debugging exercises, do not write the expected result in a comment</strong>, and when the output surprises you, look at the generated C#. A larger model (<code>qwen2.5-coder:14b</code>, 9&nbsp;GB, slower) kept every mistake in our test.</p>
+
+  <h3>Exam-style reference-sheet pseudocode</h3>
+  <p>We wrote ten small programs in the style of the AP Computer Science Principles reference sheet (from memory, not copied from the official sheet): arrow assignment, <code>DISPLAY</code>, <code>REPEAT n TIMES</code>, <code>REPEAT UNTIL</code>, <code>IF/ELSE</code>, <code>NOT</code>, <code>MOD</code>, lists. With the version in the source code (the next release), <strong>five of the ten give the right output</strong>.</p>
+  <ul>
+    <li><strong>Works:</strong> arrow assignment, <code>REPEAT n TIMES</code>, <code>IF/ELSE</code> with <code>NOT</code> and <code>≠</code>, divisibility with <code>MOD</code>, and <code>REPEAT UNTIL</code> in the source code (see below).</li>
+    <li><strong>Does not work yet:</strong> list literals such as <code>[4, 8, 15]</code>, <code>LENGTH(list)</code>, and the <code>APPEND</code>/<code>INSERT</code> forms. AP lists also start at 1, whereas Pseudo.NET counts from 0; that choice is not settled.</li>
+    <li><strong>Fragile:</strong> loops written with indentation only, in French or Spanish, sometimes put the next line inside the loop.</li>
+    <li><strong><code>REPEAT UNTIL</code>:</strong> in the current release (0.4.4) the condition can be inverted. This is fixed in the source and will ship in the next release; until then, check such loops.</li>
+  </ul>
+
+  <h3>One common pattern, in several phrasings</h3>
+  <p>"Add up the numbers below 100 that are divisible by 3 or by 5" is written six ways (English, Spanish and French, two each). All six give the same result as a Python reference (2318) with the released version.</p>
+
+  <h2>Who it is probably for</h2>
+  <p>Teachers and trainers who want to <em>run</em> pseudocode (their own, or an exam board's style) and show what it does, and students who already think in steps and want to see them execute. It is probably not the right tool for teaching a first programming language: Python or Scratch are simpler to install and better supported.</p>
+
+  <h2>Tell me what happens</h2>
+  <p>If you try it, even for ten minutes, I would like to hear what worked, what broke, and which programs your class writes: <a href="https://github.com/pseudonet-lang/pseudonet/discussions">open a discussion</a> (English or French). Reports of failures are as useful as successes.</p>
+  <a class="btn" href="https://marketplace.visualstudio.com/items?itemName=pseudonet-lang.pseudonet">Get it on the Marketplace</a>
+  <a class="btn alt" href="../gallery/">See the samples</a>
+</main>
+
+<footer><div class="wrap">MIT © 2026 Malek AIT OUARET · <a href="https://github.com/pseudonet-lang/pseudonet">GitHub</a> · <a href="https://github.com/pseudonet-lang/pseudonet/discussions">Feedback and questions</a> · <a href="../fr/enseignants/">Français</a><br>Anonymous, cookie-free visit counts (<a href="https://www.goatcounter.com/">GoatCounter</a>).</div></footer>
+<script data-goatcounter="https://pseudonet-lang.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
