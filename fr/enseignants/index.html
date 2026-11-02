@@ -40,7 +40,7 @@ dotnet run</pre>
 
   <h2>Confidentialité</h2>
   <p>Par défaut, le modèle tourne sur votre ordinateur et rien n'est envoyé nulle part : pas de compte, pas de clé d'API. C'est la configuration que nous recommandons avec des élèves.</p>
-  <p>Il existe une alternative <em>facultative</em> pour essayer le langage sans installer Ollama : relier votre propre compte à l'API Claude ou à une API compatible OpenAI. <strong>Le pseudocode est alors envoyé à ce service</strong>, soumis à ses conditions, et chaque appel est facturé par le fournisseur. Le compilateur avertit à chaque envoi. Décidez si c'est acceptable pour vos élèves avant de l'utiliser. Les réglages sont dans le <a href="https://github.com/pseudonet-lang/pseudonet/blob/main/README.fr.md">README</a>. Cette option est dans le code source et sera disponible à la prochaine version. Nous n'avons pas mesuré la qualité de ces modèles distants.</p>
+  <p>Il existe une alternative <em>facultative</em> pour essayer le langage sans installer Ollama : relier votre propre compte à l'API Claude ou à une API compatible OpenAI. <strong>Le pseudocode est alors envoyé à ce service</strong>, soumis à ses conditions, et chaque appel est facturé par le fournisseur. Le compilateur avertit à chaque envoi. Décidez si c'est acceptable pour vos élèves avant de l'utiliser. Les réglages sont dans le <a href="https://github.com/pseudonet-lang/pseudonet/blob/main/README.fr.md">README</a>. Cette option est disponible depuis la version 0.4.5 de l'extension et la version 0.1.3 des modèles <code>dotnet new</code>. Nous n'avons pas mesuré la qualité de ces modèles distants.</p>
 
   <h2>Ce que nous avons testé, et les résultats</h2>
   <p>Mieux vaut connaître les limites avant d'essayer. Tous les tests utilisent le modèle local par défaut et le vrai compilateur ; chaque programme, sortie attendue et C# généré se trouve dans le <a href="https://github.com/pseudonet-lang/pseudonet/tree/main/docs/examples">dépôt</a>. Chacun a été exécuté une fois, sur un petit nombre de programmes.</p>
@@ -50,12 +50,12 @@ dotnet run</pre>
   <p><strong>Pour un exercice de débogage, n'écrivez donc pas le résultat attendu dans un commentaire</strong>, et si la sortie surprend, regardez le C# généré. Un modèle plus gros (<code>qwen2.5-coder:14b</code>, 9&nbsp;Go, plus lent) a conservé toutes les erreurs dans notre test.</p>
 
   <h3>Pseudocode de fiche de référence d'examen</h3>
-  <p>Nous avons écrit dix petits programmes dans le style de la fiche de référence de l'AP Computer Science Principles (de mémoire, pas recopiée de la fiche officielle) : affectation par flèche, <code>DISPLAY</code>, <code>REPEAT n TIMES</code>, <code>REPEAT UNTIL</code>, <code>IF/ELSE</code>, <code>NOT</code>, <code>MOD</code>, listes. Avec la version du code source (la prochaine version), <strong>cinq des dix donnent la bonne sortie</strong>.</p>
+  <p>Nous avons écrit dix petits programmes dans le style de la fiche de référence de l'AP Computer Science Principles (de mémoire, pas recopiée de la fiche officielle) : affectation par flèche, <code>DISPLAY</code>, <code>REPEAT n TIMES</code>, <code>REPEAT UNTIL</code>, <code>IF/ELSE</code>, <code>NOT</code>, <code>MOD</code>, listes. Avec la version 0.4.5, <strong>cinq des dix donnent la bonne sortie</strong>.</p>
   <ul>
-    <li><strong>Fonctionne :</strong> l'affectation par flèche, <code>REPEAT n TIMES</code>, <code>IF/ELSE</code> avec <code>NOT</code> et <code>≠</code>, la divisibilité avec <code>MOD</code>, et <code>REPEAT UNTIL</code> dans le code source (voir plus bas).</li>
+    <li><strong>Fonctionne :</strong> l'affectation par flèche, <code>REPEAT n TIMES</code>, <code>IF/ELSE</code> avec <code>NOT</code> et <code>≠</code>, la divisibilité avec <code>MOD</code>, et <code>REPEAT UNTIL</code>.</li>
     <li><strong>Ne fonctionne pas encore :</strong> les listes écrites en extension comme <code>[4, 8, 15]</code>, <code>LENGTH(liste)</code> et les formes <code>APPEND</code>/<code>INSERT</code>. Les listes AP commencent à 1, alors que Pseudo.NET compte à partir de 0 ; ce choix n'est pas tranché.</li>
     <li><strong>Fragile :</strong> les boucles écrites avec l'indentation seule, en français ou en espagnol, placent parfois la ligne suivante dans la boucle.</li>
-    <li><strong><code>REPEAT UNTIL</code> :</strong> dans la version actuelle (0.4.4), la condition peut être inversée. C'est corrigé dans le code source et sera livré à la prochaine version ; d'ici là, vérifiez ces boucles.</li>
+    <li><strong>Anciennes versions :</strong> avant la 0.4.5, la condition de <code>REPEAT UNTIL</code> pouvait être inversée. Si vous avez installé l'extension plus tôt, mettez-la à jour. En ligne de commande, <code>dotnet new install PseudoNet.Templates</code> récupère les derniers modèles (0.1.3 ou plus), qui embarquent le même compilateur.</li>
   </ul>
 
   <h3>Un motif courant, sous plusieurs formulations</h3>
