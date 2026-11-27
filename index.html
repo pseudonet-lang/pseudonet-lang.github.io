@@ -17,8 +17,8 @@
 <main class="wrap">
   <section class="hero">
     <h1>Write pseudocode in your own words.<br>Get a running program.</h1>
-    <p class="lead">Pseudo.NET compiles <em>free-form</em> pseudocode to C# with a local language model. No imposed syntax, no account, no API key. Nothing leaves your machine.</p>
-    <p class="lead"><strong>Note:</strong> the extension does not include the language model that reads your pseudocode. It needs <a href="https://ollama.com">Ollama</a> and a model of about 5&nbsp;GB installed on your computer. The ready-made samples run without them.</p>
+    <p class="lead">Pseudo.NET compiles <em>free-form</em> pseudocode to C# with a local language model. No imposed syntax. By default: no account, no API key, and nothing leaves your machine.</p>
+    <p class="lead"><strong>Note:</strong> the extension does not include the language model that reads your pseudocode. It needs <a href="https://ollama.com">Ollama</a> and a model of about 5&nbsp;GB installed on your computer. The ready-made samples run without them. Already have a Claude or OpenAI-compatible API key? You can <a href="#remote">use it instead of Ollama</a>.</p>
     <a class="btn" href="https://marketplace.visualstudio.com/items?itemName=pseudonet-lang.pseudonet">Get it on the Marketplace</a>
     <a class="btn alt" href="https://github.com/pseudonet-lang/pseudonet/releases/latest/download/PseudoNet.Vsix.vsix">Download the .vsix</a>
     <a class="btn alt" href="https://github.com/pseudonet-lang/pseudonet">Source on GitHub</a>
@@ -36,7 +36,7 @@
   <h2 id="teachers">For teachers</h2>
   <p>Agents write code now, yet students still need to learn to <em>think</em> algorithmically. Pseudocode is the classic way to teach it, but it was never executable. With Pseudo.NET, a student's pseudocode runs as written, in their own language and style, and the generated C# is a real program to read afterwards.</p>
   <ul>
-    <li><strong>Private:</strong> the model runs locally, so no student data is sent anywhere.</li>
+    <li><strong>Private by default:</strong> the model runs locally, so no student data is sent anywhere (unless you choose the optional API-key route).</li>
     <li><strong>Free:</strong> MIT license, no account, no subscription.</li>
     <li><strong>No syntax to memorise:</strong> braces, indentation-only, or plain sentences all work.</li>
   </ul>
@@ -69,6 +69,12 @@ pour chaque nombre dans nombresPremiers
 
   <h2 id="install">Install</h2>
   <p>Two ways, same result. Either way you need <a href="https://ollama.com">Ollama</a> for your own programs, then once: <code>ollama pull qwen2.5-coder:7b</code> (about 5 GB). The samples run without it.</p>
+
+  <h3 id="remote">Without Ollama: your own API key (optional)</h3>
+  <p>If you already pay for the Claude API or an OpenAI-compatible API (OpenAI, Groq, OpenRouter…), the compiler can use it instead of a local model. <strong>Your pseudocode is then sent to that service</strong> and the compiler warns you each time it does; a program that has not changed is not sent again. Each call is billed by the provider. We have not yet measured how well remote models do on Pseudo.NET. Requires version 0.4.5 or later. In a Windows terminal, then restart Visual Studio:</p>
+<pre>setx PSEUDONET_PROVIDER anthropic
+setx PSEUDONET_API_KEY your-key</pre>
+  <p>Use <code>openai</code> for an OpenAI-compatible API, with <code>PSEUDONET_MODEL</code> (required) and, for a service other than OpenAI, <code>PSEUDONET_API_URL</code>. Details in the <a href="https://github.com/pseudonet-lang/pseudonet#optional-a-remote-model-instead-of-ollama">README</a>.</p>
 
   <h3>From the command line (any editor)</h3>
   <p>Requires the .NET 8+ SDK. Pseudraw (window) templates need Windows.</p>

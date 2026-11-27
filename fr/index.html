@@ -17,8 +17,8 @@
 <main class="wrap">
   <section class="hero">
     <h1>Écrivez votre pseudocode avec vos mots.<br>Obtenez un programme qui tourne.</h1>
-    <p class="lead">Pseudo.NET compile du pseudocode <em>libre</em> en C# grâce à un modèle de langage local. Aucune syntaxe imposée, pas de compte, pas de clé d'API. Rien ne quitte votre machine.</p>
-    <p class="lead"><strong>À noter :</strong> l'extension ne contient pas le modèle de langage qui lit votre pseudocode. Elle a besoin d'<a href="https://ollama.com">Ollama</a> et d'un modèle d'environ 5&nbsp;Go installés sur votre ordinateur. Les exemples prêts à lancer fonctionnent sans.</p>
+    <p class="lead">Pseudo.NET compile du pseudocode <em>libre</em> en C# grâce à un modèle de langage local. Aucune syntaxe imposée. Par défaut : pas de compte, pas de clé d'API, et rien ne quitte votre machine.</p>
+    <p class="lead"><strong>À noter :</strong> l'extension ne contient pas le modèle de langage qui lit votre pseudocode. Elle a besoin d'<a href="https://ollama.com">Ollama</a> et d'un modèle d'environ 5&nbsp;Go installés sur votre ordinateur. Les exemples prêts à lancer fonctionnent sans. Vous avez déjà une clé d'API Claude ou compatible OpenAI ? Vous pouvez <a href="#distant">l'utiliser à la place d'Ollama</a>.</p>
     <a class="btn" href="https://marketplace.visualstudio.com/items?itemName=pseudonet-lang.pseudonet">Obtenir sur le Marketplace</a>
     <a class="btn alt" href="https://github.com/pseudonet-lang/pseudonet/releases/latest/download/PseudoNet.Vsix.vsix">Télécharger le .vsix</a>
     <a class="btn alt" href="https://github.com/pseudonet-lang/pseudonet">Code source</a>
@@ -36,7 +36,7 @@
   <h2 id="enseignants">Pour les enseignants</h2>
   <p>Les agents écrivent du code, mais les élèves doivent toujours apprendre à <em>raisonner</em> algorithmiquement. Le pseudocode est la méthode classique pour l'enseigner, mais il n'a jamais été exécutable. Avec Pseudo.NET, le pseudocode d'un élève s'exécute tel qu'il l'a écrit, dans sa langue et son style, et le C# généré est un vrai programme à lire ensuite.</p>
   <ul>
-    <li><strong>Confidentiel :</strong> le modèle tourne en local, aucune donnée d'élève n'est envoyée.</li>
+    <li><strong>Confidentiel par défaut :</strong> le modèle tourne en local, aucune donnée d'élève n'est envoyée (sauf si vous choisissez l'option facultative par clé d'API).</li>
     <li><strong>Gratuit :</strong> licence MIT, sans compte ni abonnement.</li>
     <li><strong>Aucune syntaxe à retenir :</strong> accolades, indentation seule ou phrases, tout fonctionne.</li>
   </ul>
@@ -68,6 +68,12 @@ pour chaque nombre dans nombresPremiers
 
   <h2 id="installation">Installation</h2>
   <p>Deux façons, même résultat. Dans les deux cas, <a href="https://ollama.com">Ollama</a> est nécessaire pour vos propres programmes, puis une fois : <code>ollama pull qwen2.5-coder:7b</code> (environ 5 Go). Les exemples tournent sans.</p>
+
+  <h3 id="distant">Sans Ollama : votre propre clé d'API (facultatif)</h3>
+  <p>Si vous payez déjà l'API Claude ou une API compatible OpenAI (OpenAI, Groq, OpenRouter…), le compilateur peut l'utiliser à la place d'un modèle local. <strong>Votre pseudocode est alors envoyé à ce service</strong> et le compilateur vous en avertit à chaque envoi ; un programme inchangé n'est pas renvoyé. Chaque appel est facturé par le fournisseur. Nous n'avons pas encore mesuré la qualité des modèles distants sur Pseudo.NET. Nécessite la version 0.4.5 ou plus. Dans un terminal Windows, puis redémarrez Visual Studio :</p>
+<pre>setx PSEUDONET_PROVIDER anthropic
+setx PSEUDONET_API_KEY votre-clé</pre>
+  <p>Utilisez <code>openai</code> pour une API compatible OpenAI, avec <code>PSEUDONET_MODEL</code> (obligatoire) et, pour un autre service qu'OpenAI, <code>PSEUDONET_API_URL</code>. Détails dans le <a href="https://github.com/pseudonet-lang/pseudonet/blob/main/README.fr.md">README</a>.</p>
 
   <h3>En ligne de commande (n'importe quel éditeur)</h3>
   <p>Nécessite le SDK .NET 8 ou plus. Les modèles Pseudraw (fenêtre) exigent Windows.</p>
