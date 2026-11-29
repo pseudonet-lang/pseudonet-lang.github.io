@@ -18,7 +18,7 @@
   <section class="hero">
     <h1>Écrivez votre pseudocode avec vos mots.<br>Obtenez un programme qui tourne.</h1>
     <p class="lead">Pseudo.NET compile du pseudocode <em>libre</em> en C# grâce à un modèle de langage local. Aucune syntaxe imposée. Par défaut : pas de compte, pas de clé d'API, et rien ne quitte votre machine.</p>
-    <p class="lead"><strong>À noter :</strong> l'extension ne contient pas le modèle de langage qui lit votre pseudocode. Elle a besoin d'<a href="https://ollama.com">Ollama</a> et d'un modèle d'environ 5&nbsp;Go installés sur votre ordinateur. Les exemples prêts à lancer fonctionnent sans. Vous avez déjà une clé d'API Claude ou compatible OpenAI ? Vous pouvez <a href="#distant">l'utiliser à la place d'Ollama</a>.</p>
+    <p class="lead"><strong>À noter :</strong> l'extension ne contient pas le modèle de langage qui lit votre pseudocode. Elle a besoin d'<a href="https://ollama.com">Ollama</a> et d'un modèle d'environ 5&nbsp;Go installés sur votre ordinateur. Les exemples prêts à lancer fonctionnent sans. Pas d'Ollama ? Un <a href="#distant">modèle distant gratuit</a> fonctionne aussi (votre pseudocode est alors envoyé à ce service).</p>
     <a class="btn" href="https://marketplace.visualstudio.com/items?itemName=pseudonet-lang.pseudonet">Obtenir sur le Marketplace</a>
     <a class="btn alt" href="https://github.com/pseudonet-lang/pseudonet/releases/latest/download/PseudoNet.Vsix.vsix">Télécharger le .vsix</a>
     <a class="btn alt" href="https://github.com/pseudonet-lang/pseudonet">Code source</a>
@@ -69,11 +69,17 @@ pour chaque nombre dans nombresPremiers
   <h2 id="installation">Installation</h2>
   <p>Deux façons, même résultat. Dans les deux cas, <a href="https://ollama.com">Ollama</a> est nécessaire pour vos propres programmes, puis une fois : <code>ollama pull qwen2.5-coder:7b</code> (environ 5 Go). Les exemples tournent sans.</p>
 
-  <h3 id="distant">Sans Ollama : votre propre clé d'API (facultatif)</h3>
-  <p>Si vous payez déjà l'API Claude ou une API compatible OpenAI (OpenAI, Groq, OpenRouter…), le compilateur peut l'utiliser à la place d'un modèle local. <strong>Votre pseudocode est alors envoyé à ce service</strong> et le compilateur vous en avertit à chaque envoi ; un programme inchangé n'est pas renvoyé. Chaque appel est facturé par le fournisseur. Nous n'avons pas encore mesuré la qualité des modèles distants sur Pseudo.NET. Nécessite la version 0.4.5 ou plus. Dans un terminal Windows, puis redémarrez Visual Studio :</p>
-<pre>setx PSEUDONET_PROVIDER anthropic
-setx PSEUDONET_API_KEY votre-clé</pre>
-  <p>Utilisez <code>openai</code> pour une API compatible OpenAI, avec <code>PSEUDONET_MODEL</code> (obligatoire) et, pour un autre service qu'OpenAI, <code>PSEUDONET_API_URL</code>. Détails dans le <a href="https://github.com/pseudonet-lang/pseudonet/blob/main/README.fr.md">README</a>.</p>
+  <h3 id="distant">Sans Ollama : un modèle distant gratuit (facultatif)</h3>
+  <p>Le compilateur peut interroger un modèle distant à la place d'un modèle local, y compris gratuitement via <a href="https://openrouter.ai">OpenRouter</a>. <strong>Votre pseudocode est alors envoyé à OpenRouter et au fournisseur du modèle</strong> ; le compilateur vous en avertit à chaque envoi, et un programme inchangé n'est pas renvoyé. Nécessite la version 0.4.7 ou plus.</p>
+  <ol>
+    <li>Créez un compte sur <a href="https://openrouter.ai">openrouter.ai</a>, puis <em>Keys → Create Key</em>, et copiez la clé.</li>
+    <li>Dans un terminal Windows, tapez ces quatre commandes (collez votre clé dans la dernière), puis redémarrez Visual Studio :</li>
+  </ol>
+<pre>setx PSEUDONET_PROVIDER openai
+setx PSEUDONET_API_URL https://openrouter.ai/api/v1
+setx PSEUDONET_MODEL nvidia/nemotron-3.5-lightning:free
+setx PSEUDONET_API_KEY "sk-or-votre-cle"</pre>
+  <p>Mesuré avec ce modèle gratuit (une exécution par programme) : notre <a href="https://github.com/pseudonet-lang/pseudonet/tree/main/docs/examples/faithfulness">test de fidélité</a> 8 sur 8, les programmes de style AP CSP 7 sur 10 (le modèle local par défaut : 7 sur 8 et 5 sur 10). Un programme nouveau prend environ 20 à 60 secondes. Les modèles gratuits ont une limite quotidienne et peuvent être saturés aux heures chargées ; réessayez alors plus tard ou choisissez un autre modèle <code>:free</code>. Une clé payante Claude ou OpenAI fonctionne aussi. Détails dans le <a href="https://github.com/pseudonet-lang/pseudonet/blob/main/README.fr.md">README</a>.</p>
 
   <h3>En ligne de commande (n'importe quel éditeur)</h3>
   <p>Nécessite le SDK .NET 8 ou plus. Les modèles Pseudraw (fenêtre) exigent Windows.</p>
