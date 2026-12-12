@@ -1,0 +1,50 @@
+# Pseudo.NET
+
+> Pseudo.NET runs free-form pseudocode as a program. You write an algorithm in your own words, with no imposed
+> syntax; a language model reads it and the compiler turns it into C#, which runs. It is meant for teaching and
+> learning algorithms. Free and open source (MIT), made by one person. Windows only.
+
+## What you need to run your own programs
+
+Either one of these two; the second needs no large download.
+
+1. **Local model (default).** [Ollama](https://ollama.com) with `qwen2.5-coder:7b` (about 5 GB),
+   installed with `ollama pull qwen2.5-coder:7b`. No account, no API key, nothing leaves the computer.
+2. **Remote model (optional), no Ollama and no 5 GB download.** A free [OpenRouter](https://openrouter.ai) key with the
+   free model `nvidia/nemotron-3.5-lightning:free`, or a paid Claude or OpenAI-compatible API key. Requires
+   version 0.4.7 or later. The pseudocode is then sent to that service; the compiler warns each time it does.
+   Free models have daily limits and can be saturated or withdrawn.
+
+The ready-made samples (Snake, Tetris, Bounce, Primes, Bubble sort, Guess the number) run with neither.
+
+## How to use it
+
+- In Visual Studio 2026 (Community is fine): install the "Pseudo.NET" extension, then File, New, Project, search
+  "Pseudo". Visual Studio 2022 is targeted but not tested.
+- From the command line with the .NET 8+ SDK and any editor:
+  `dotnet new install PseudoNet.Templates`, `dotnet new pseudocode -n Hello`, `cd Hello`, `dotnet run`.
+- Two project types: console programs (PseudoCode) and window programs with drawing and keyboard (PseudrawCode).
+- Pseudocode can be written in English, French, Spanish and other languages, with braces, indentation only or
+  plain sentences.
+
+## Limits
+
+- The translation is made by a language model: long or ambiguous programs may need rewording.
+- A wrong program is usually kept wrong, not always. In a test of eight deliberately wrong programs, the local
+  default model kept the mistake in 7 and repaired one where a comment stated the expected result. The free remote
+  model above kept all 8. One run each.
+- Exam reference-sheet style (AP CSP-like, ten small programs): 5 of 10 with the local default model, 6 of 10 with
+  the free remote model. List literals such as `[4, 8, 15]` and `LENGTH(list)` are not supported yet.
+- It is not an official tool of any exam board.
+
+## Links
+
+- [Website](https://pseudonet-lang.github.io/) ([Français](https://pseudonet-lang.github.io/fr/))
+- [For teachers: what it does and does not do, with test results](https://pseudonet-lang.github.io/educators/)
+  ([Français](https://pseudonet-lang.github.io/fr/enseignants/))
+- [Setting up the free remote model](https://github.com/pseudonet-lang/pseudonet#optional-a-remote-model-instead-of-ollama)
+- [Source code and documentation](https://github.com/pseudonet-lang/pseudonet)
+- [Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=pseudonet-lang.pseudonet)
+- [NuGet templates](https://www.nuget.org/packages/PseudoNet.Templates)
+- [Examples gallery](https://pseudonet-lang.github.io/gallery/)
+- [Questions and feedback](https://github.com/pseudonet-lang/pseudonet/discussions)
