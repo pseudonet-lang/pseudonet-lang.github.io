@@ -47,3 +47,14 @@ details { margin: 8px 0; }
 details > summary { cursor: pointer; color: var(--accent); font-weight: 600; margin: 6px 0; }
 details.cs { margin-top: 16px; }
 details pre { max-height: 520px; overflow: auto; }
+
+/* home: first example */
+.example { margin: 0 0 24px; max-width: 680px; }
+.example h3 { margin: 12px 0 6px; font-size: 1rem; color: var(--muted); font-weight: 600; }
+.example pre { margin: 0; }
+pre.prose { white-space: pre-wrap; }
+
+/* narrow screens: the menu wraps under the name instead of overflowing */
+header.top .wrap { flex-wrap: wrap; row-gap: 6px; }
+header.top nav { display: flex; flex-wrap: wrap; row-gap: 4px; }
+@media (max-width: 560px) { header.top nav a { margin-left: 0; margin-right: 16px; } }

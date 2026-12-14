@@ -18,6 +18,14 @@
   <section class="hero">
     <h1>Write pseudocode in your own words.<br>Get a running program.</h1>
     <p class="lead">Pseudo.NET compiles <em>free-form</em> pseudocode to C# with a local language model. No imposed syntax. By default: no account, no API key, and nothing leaves your machine.</p>
+    <div class="example">
+      <h3>You write</h3>
+      <pre class="prose">Let the total start at zero.
+For every number from 1 up to 99, if the number can be divided by 3 or by 5, add it to the total.
+At the end, show the total.</pre>
+      <h3>You run it, and it prints</h3>
+      <pre class="out">2318</pre>
+    </div>
     <p class="lead"><strong>Note:</strong> the extension does not include the language model that reads your pseudocode. It needs <a href="https://ollama.com">Ollama</a> and a model of about 5&nbsp;GB installed on your computer. The ready-made samples run without them. No Ollama? A free <a href="#remote">remote model</a> works too (your pseudocode is then sent to that service).</p>
     <a class="btn" href="https://marketplace.visualstudio.com/items?itemName=pseudonet-lang.pseudonet">Get it on the Marketplace</a>
     <a class="btn alt" href="https://github.com/pseudonet-lang/pseudonet/releases/latest/download/PseudoNet.Vsix.vsix">Download the .vsix</a>
